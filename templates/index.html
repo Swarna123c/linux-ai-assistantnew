@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linux AI Assistant</title>
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+        }
+        #chat {
+            margin-top: 20px;
+        }
+        .user {
+            font-weight: bold;
+        }
+        .assistant {
+            color: green;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Linux AI Assistant</h1>
+
+    <input type="text" id="question" placeholder="Ask a Linux question..." style="width:75%">
+    <button onclick="sendQuestion()">Ask</button>
+
+    <div id="chat"></div>
+
+    <script>
+        async function sendQuestion() {
+            const questionInput = document.getElementById("question");
+            const question = questionInput.value;
+
+            if (!question) return;
+
+            const chat = document.getElementById("chat");
+
+            chat.innerHTML += `<div class="user">You: ${question}</div>`;
+            questionInput.value = "";
+
+            const response = await fetch("/ask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ question: question })
+            });
+
+            const data = await response.json();
+
+            chat.innerHTML += `<div class="assistant">Assistant: ${data.answer}</div>`;
+        }
+    </script>
+</body>
+</html>
